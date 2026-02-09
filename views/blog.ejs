@@ -1,0 +1,23 @@
+<%- include('partials/header', { title: 'Resources', user }) %>
+<section class="section">
+  <div class="container">
+    <h1>Buying guides & insights</h1>
+    <div class="grid">
+      <% posts.forEach((post) => { %>
+        <article class="card">
+          <span class="badge"><%= post.category %></span>
+          <h3><%= post.title %></h3>
+          <p><%= post.excerpt %></p>
+          <a class="btn ghost" href="/blog/<%= post.slug %>">Read article</a>
+        </article>
+      <% }) %>
+      <% if (!posts.length) { %>
+        <div class="card">
+          <h3>Content coming soon</h3>
+          <p>Add blog posts from the admin dashboard.</p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

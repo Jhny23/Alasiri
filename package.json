@@ -1,0 +1,9 @@
+{
+  "name": "alasiri-motors-platform",
+  "version": "1.0.0",
+  "description": "Premium online car sales and services platform for Alasiri Motors",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

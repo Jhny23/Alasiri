@@ -1,0 +1,14 @@
+<%- include('partials/header', { title: 'Insurance Consultation', user }) %>
+<section class="section">
+  <div class="container">
+    <h1>Insurance consultation</h1>
+    <form class="card form-grid" method="post" action="/services/insurance">
+      <input name="name" placeholder="Full name" required />
+      <input name="email" type="email" placeholder="Email" required />
+      <input name="phone" placeholder="Phone" required />
+      <textarea name="carDetails" rows="4" placeholder="Vehicle details and cover needs" required></textarea>
+      <button class="btn" type="submit">Submit consultation</button>
+    </form>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,39 @@
+<%- include('partials/header', { title: 'Dashboard', user }) %>
+<section class="section">
+  <div class="container">
+    <h1>Your dashboard</h1>
+    <div class="grid">
+      <div class="card">
+        <h3>Favorites</h3>
+        <% if (favorites.length) { %>
+          <% favorites.forEach((car) => { %>
+            <p><a href="/inventory/<%= car.id %>"><%= car.title %></a></p>
+          <% }) %>
+        <% } else { %>
+          <p>No favorites yet.</p>
+        <% } %>
+      </div>
+      <div class="card">
+        <h3>Comparisons</h3>
+        <% if (comparisons.length) { %>
+          <% comparisons.forEach((car) => { %>
+            <p><a href="/inventory/<%= car.id %>"><%= car.title %></a></p>
+          <% }) %>
+        <% } else { %>
+          <p>No comparisons saved.</p>
+        <% } %>
+      </div>
+      <div class="card">
+        <h3>Saved searches</h3>
+        <% if (savedSearches.length) { %>
+          <% savedSearches.forEach((search) => { %>
+            <p><strong><%= search.name %></strong></p>
+          <% }) %>
+        <% } else { %>
+          <p>No saved searches.</p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

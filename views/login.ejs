@@ -1,0 +1,16 @@
+<%- include('partials/header', { title: 'Login', user }) %>
+<section class="section">
+  <div class="container">
+    <h1>Welcome back</h1>
+    <form class="card form-grid" method="post" action="/login">
+      <% if (error) { %>
+        <p class="notice"><%= error %></p>
+      <% } %>
+      <input name="email" type="email" placeholder="Email" required />
+      <input name="password" type="password" placeholder="Password" required />
+      <button class="btn" type="submit">Login</button>
+      <a href="/register">Need an account? Register</a>
+    </form>
+  </div>
+</section>
+<%- include('partials/footer') %>

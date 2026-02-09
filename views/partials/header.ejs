@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | Alasiri Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="logo" href="/">Alasiri Motors</a>
+      <nav>
+        <a href="/inventory">Inventory</a>
+        <a href="/services">Services</a>
+        <a href="/blog">Resources</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/sell">Sell Your Car</a>
+      </nav>
+      <div class="nav-actions">
+        <% if (user) { %>
+          <a href="/dashboard" class="btn ghost">Dashboard</a>
+          <% if (user.role === 'admin') { %>
+            <a href="/admin" class="btn ghost">Admin</a>
+          <% } %>
+          <a href="/logout" class="btn">Logout</a>
+        <% } else { %>
+          <a href="/login" class="btn ghost">Login</a>
+          <a href="/register" class="btn">Register</a>
+        <% } %>
+      </div>
+    </div>
+  </header>
+  <main>

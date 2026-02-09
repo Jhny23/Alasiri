@@ -1,0 +1,83 @@
+<%- include('partials/header', { title: 'Home', user }) %>
+<section class="container hero">
+  <div>
+    <span class="badge">Premium Marketplace • Kenya</span>
+    <h1>Own the car you deserve — sourced, inspected, and delivered with white-glove care.</h1>
+    <p>Alasiri Motors delivers curated imports, luxury upgrades, and concierge sourcing in Kenya. Explore verified inventory, request custom scouting, and manage everything digitally from inquiry to M-Pesa payment.</p>
+    <div style="display:flex; gap:12px; margin-top:18px; flex-wrap:wrap;">
+      <a href="/inventory" class="btn">Browse Inventory</a>
+      <a href="/services/scouting" class="btn ghost">Request Scouting</a>
+    </div>
+  </div>
+  <div class="hero-image"></div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Featured arrivals</h2>
+    <p class="muted">Handpicked luxury and imported vehicles, updated daily.</p>
+    <div class="grid">
+      <% featured.forEach((car) => { %>
+        <article class="card">
+          <% if (car.status !== 'Available') { %>
+            <span class="badge"><%= car.status %></span>
+          <% } %>
+          <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=800&q=80" alt="<%= car.title %>" loading="lazy" />
+          <h3><%= car.title %></h3>
+          <p>KSh <%= car.price_ksh.toLocaleString('en-KE') %> • <%= car.year %></p>
+          <a href="/inventory/<%= car.id %>" class="btn ghost">View Details</a>
+        </article>
+      <% }) %>
+      <% if (!featured.length) { %>
+        <div class="card">
+          <h3>Inventory loading</h3>
+          <p>Visit the admin dashboard to add the first premium listing.</p>
+          <a href="/admin" class="btn">Go to Admin</a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid">
+    <div class="card">
+      <h3>Vehicle scouting</h3>
+      <p>Tell us your exact spec and budget. Pay the KSh 2,000 scouting fee via M-Pesa and receive a dedicated advisor.</p>
+      <a href="/services/scouting" class="btn">Start scouting</a>
+    </div>
+    <div class="card">
+      <h3>Insurance concierge</h3>
+      <p>Get curated covers from leading Kenyan providers with in-house guidance.</p>
+      <a href="/services/insurance" class="btn ghost">Request consult</a>
+    </div>
+    <div class="card">
+      <h3>Sell or trade-in</h3>
+      <p>We evaluate, market, and close deals for your vehicle within 7 days.</p>
+      <a href="/sell" class="btn ghost">Submit vehicle</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Trusted by drivers across Kenya</h2>
+    <div class="grid">
+      <% testimonials.forEach((item) => { %>
+        <div class="card">
+          <p>“<%= item.quote %>”</p>
+          <strong><%= item.name %></strong>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container card">
+    <h2>Need help right now?</h2>
+    <p>Chat instantly with our sourcing team on WhatsApp or call +254 727 497 935.</p>
+    <a class="btn" href="https://wa.me/254727497935" target="_blank" rel="noreferrer">WhatsApp Concierge</a>
+  </div>
+</section>
+<%- include('partials/footer') %>

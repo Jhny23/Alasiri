@@ -1,0 +1,14 @@
+<%- include('partials/header', { title: 'Sell Your Car', user }) %>
+<section class="section">
+  <div class="container">
+    <h1>Sell or trade your vehicle</h1>
+    <form class="card form-grid" method="post" action="/sell">
+      <input name="name" placeholder="Full name" required />
+      <input name="email" type="email" placeholder="Email" required />
+      <input name="phone" placeholder="Phone" required />
+      <textarea name="carDetails" rows="4" placeholder="Vehicle details, price expectation, condition" required></textarea>
+      <button class="btn" type="submit">Submit for valuation</button>
+    </form>
+  </div>
+</section>
+<%- include('partials/footer') %>

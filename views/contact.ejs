@@ -1,0 +1,14 @@
+<%- include('partials/header', { title: 'Contact', user }) %>
+<section class="section">
+  <div class="container">
+    <h1>Contact the concierge</h1>
+    <form class="card form-grid" method="post" action="/contact">
+      <input name="name" placeholder="Full name" required />
+      <input name="email" type="email" placeholder="Email" required />
+      <input name="phone" placeholder="Phone" required />
+      <textarea name="message" rows="4" placeholder="How can we help?" required></textarea>
+      <button class="btn" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+<%- include('partials/footer') %>
