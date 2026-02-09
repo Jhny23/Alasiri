@@ -1,0 +1,27 @@
+<%- include('partials/header', { title: car ? 'Edit Car' : 'Add Car', user }) %>
+<section class="section">
+  <div class="container">
+    <h1><%= car ? 'Edit car listing' : 'Add new car' %></h1>
+    <form class="card form-grid" method="post" action="<%= car ? `/admin/cars/${car.id}` : '/admin/cars' %>">
+      <input name="title" placeholder="Listing title" value="<%= car ? car.title : '' %>" required />
+      <input name="make" placeholder="Make" value="<%= car ? car.make : '' %>" required />
+      <input name="model" placeholder="Model" value="<%= car ? car.model : '' %>" required />
+      <input name="year" type="number" placeholder="Year" value="<%= car ? car.year : '' %>" required />
+      <input name="price" type="number" placeholder="Price (KSh)" value="<%= car ? car.price_ksh : '' %>" required />
+      <input name="mileage" type="number" placeholder="Mileage (km)" value="<%= car ? car.mileage_km : '' %>" required />
+      <input name="transmission" placeholder="Transmission" value="<%= car ? car.transmission : '' %>" required />
+      <input name="fuel" placeholder="Fuel" value="<%= car ? car.fuel : '' %>" required />
+      <input name="body" placeholder="Body" value="<%= car ? car.body : '' %>" required />
+      <input name="color" placeholder="Color" value="<%= car ? car.color : '' %>" required />
+      <input name="location" placeholder="Location" value="<%= car ? car.location : '' %>" required />
+      <input name="condition" placeholder="Condition" value="<%= car ? car.condition : '' %>" required />
+      <input name="status" placeholder="Status" value="<%= car ? car.status : '' %>" required />
+      <input name="videoUrl" placeholder="Video/360 URL" value="<%= car ? car.video_url : '' %>" />
+      <textarea name="description" rows="4" placeholder="Description" required><%= car ? car.description : '' %></textarea>
+      <label>Photo URLs (comma-separated)</label>
+      <input name="photoUrls" placeholder="https://...jpg, https://...jpg" />
+      <button class="btn" type="submit"><%= car ? 'Update listing' : 'Create listing' %></button>
+    </form>
+  </div>
+</section>
+<%- include('partials/footer') %>

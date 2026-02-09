@@ -1,0 +1,19 @@
+<%- include('partials/header', { title: post ? 'Edit Post' : 'New Post', user }) %>
+<section class="section">
+  <div class="container">
+    <h1><%= post ? 'Edit blog post' : 'Create blog post' %></h1>
+    <form class="card form-grid" method="post" action="<%= post ? `/admin/blog/${post.id}` : '/admin/blog' %>">
+      <input name="title" placeholder="Title" value="<%= post ? post.title : '' %>" required />
+      <input name="slug" placeholder="Slug" value="<%= post ? post.slug : '' %>" required />
+      <input name="category" placeholder="Category" value="<%= post ? post.category : '' %>" required />
+      <input name="excerpt" placeholder="Excerpt" value="<%= post ? post.excerpt : '' %>" required />
+      <textarea name="content" rows="8" placeholder="Content" required><%= post ? post.content : '' %></textarea>
+      <label>
+        <input type="checkbox" name="published" value="1" <%= post && post.published ? 'checked' : '' %> />
+        Published
+      </label>
+      <button class="btn" type="submit"><%= post ? 'Update post' : 'Publish post' %></button>
+    </form>
+  </div>
+</section>
+<%- include('partials/footer') %>

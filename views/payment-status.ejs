@@ -1,0 +1,16 @@
+<%- include('partials/header', { title: 'Payment Status', user }) %>
+<section class="section">
+  <div class="container">
+    <h1>Scouting payment status</h1>
+    <div class="card">
+      <% if (status === 'pending') { %>
+        <p>Your STK push has been sent. Complete it on your phone to activate scouting.</p>
+        <p>Checkout ID: <%= checkoutId %></p>
+      <% } else { %>
+        <p class="notice">Payment failed. <%= error || '' %></p>
+        <a href="/services/scouting/<%= request.id %>" class="btn">Try again</a>
+      <% } %>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,58 @@
+<%- include('partials/header', { title: 'Admin Dashboard', user }) %>
+<section class="section">
+  <div class="container">
+    <h1>Admin dashboard</h1>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px;">
+      <a class="btn" href="/admin/cars/new">Add car</a>
+      <a class="btn ghost" href="/admin/blog/new">New blog post</a>
+    </div>
+
+    <div class="card">
+      <h2>Inventory</h2>
+      <% cars.forEach((car) => { %>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding:10px 0;">
+          <div>
+            <strong><%= car.title %></strong>
+            <p>KSh <%= car.price_ksh.toLocaleString('en-KE') %> • <%= car.status %></p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a class="btn ghost" href="/admin/cars/<%= car.id %>/edit">Edit</a>
+            <form method="post" action="/admin/cars/<%= car.id %>/delete">
+              <button class="btn" type="submit">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <div class="grid" style="margin-top:20px;">
+      <div class="card">
+        <h2>Inquiries</h2>
+        <% inquiries.forEach((item) => { %>
+          <p><strong><%= item.name %></strong>: <%= item.message %></p>
+        <% }) %>
+      </div>
+      <div class="card">
+        <h2>Scouting requests</h2>
+        <% scouting.forEach((item) => { %>
+          <p><strong><%= item.name %></strong> — <%= item.status %></p>
+        <% }) %>
+      </div>
+      <div class="card">
+        <h2>Insurance leads</h2>
+        <% insurance.forEach((item) => { %>
+          <p><strong><%= item.name %></strong> — <%= item.car_details %></p>
+        <% }) %>
+      </div>
+      <div class="card">
+        <h2>Blog posts</h2>
+        <% posts.forEach((post) => { %>
+          <p><strong><%= post.title %></strong> — <%= post.category %>
+            <a href="/admin/blog/<%= post.id %>/edit">Edit</a>
+          </p>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

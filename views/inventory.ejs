@@ -1,0 +1,70 @@
+<%- include('partials/header', { title: 'Inventory', user }) %>
+<section class="section">
+  <div class="container">
+    <h1>Browse inventory</h1>
+    <div class="filters">
+      <form method="get">
+        <input name="make" placeholder="Make" value="<%= filters.make %>" />
+        <input name="model" placeholder="Model" value="<%= filters.model %>" />
+        <input name="year" type="number" placeholder="Year" value="<%= filters.year %>" />
+        <input name="minPrice" type="number" placeholder="Min KSh" value="<%= filters.minPrice %>" />
+        <input name="maxPrice" type="number" placeholder="Max KSh" value="<%= filters.maxPrice %>" />
+        <select name="transmission">
+          <option value="">Transmission</option>
+          <option value="Automatic" <%= filters.transmission === 'Automatic' ? 'selected' : '' %>>Automatic</option>
+          <option value="Manual" <%= filters.transmission === 'Manual' ? 'selected' : '' %>>Manual</option>
+        </select>
+        <select name="fuel">
+          <option value="">Fuel</option>
+          <option value="Petrol" <%= filters.fuel === 'Petrol' ? 'selected' : '' %>>Petrol</option>
+          <option value="Diesel" <%= filters.fuel === 'Diesel' ? 'selected' : '' %>>Diesel</option>
+          <option value="Hybrid" <%= filters.fuel === 'Hybrid' ? 'selected' : '' %>>Hybrid</option>
+        </select>
+        <input name="body" placeholder="Body" value="<%= filters.body %>" />
+        <input name="color" placeholder="Color" value="<%= filters.color %>" />
+        <input name="location" placeholder="Location" value="<%= filters.location %>" />
+        <select name="condition">
+          <option value="">Condition</option>
+          <option value="New" <%= filters.condition === 'New' ? 'selected' : '' %>>New</option>
+          <option value="Used" <%= filters.condition === 'Used' ? 'selected' : '' %>>Used</option>
+          <option value="Imported" <%= filters.condition === 'Imported' ? 'selected' : '' %>>Imported</option>
+        </select>
+        <select name="sort">
+          <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>Newest</option>
+          <option value="price_asc" <%= filters.sort === 'price_asc' ? 'selected' : '' %>>Price (Low)</option>
+          <option value="price_desc" <%= filters.sort === 'price_desc' ? 'selected' : '' %>>Price (High)</option>
+          <option value="mileage" <%= filters.sort === 'mileage' ? 'selected' : '' %>>Mileage</option>
+        </select>
+        <button class="btn" type="submit">Apply</button>
+      </form>
+    </div>
+
+    <div class="grid">
+      <% cars.forEach((car) => { %>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="<%= car.title %>" loading="lazy" />
+          <h3><%= car.title %></h3>
+          <p>KSh <%= car.price_ksh.toLocaleString('en-KE') %> • <%= car.year %> • <%= car.mileage_km.toLocaleString('en-KE') %> km</p>
+          <p><%= car.location %> • <%= car.status %></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/inventory/<%= car.id %>" class="btn ghost">View</a>
+            <% if (user) { %>
+              <form method="post" action="/favorites" style="margin:0;">
+                <input type="hidden" name="carId" value="<%= car.id %>" />
+                <button class="btn" type="submit">Save</button>
+              </form>
+            <% } %>
+          </div>
+        </article>
+      <% }) %>
+      <% if (!cars.length) { %>
+        <div class="card">
+          <h3>No matches yet</h3>
+          <p>Try adjusting the filters or request a custom scout.</p>
+          <a href="/services/scouting" class="btn">Request scouting</a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

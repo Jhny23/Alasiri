@@ -1,0 +1,16 @@
+<%- include('partials/header', { title: 'Vehicle Scouting', user }) %>
+<section class="section">
+  <div class="container">
+    <h1>Vehicle scouting request</h1>
+    <p>Pay the KSh 2,000 scouting fee via M-Pesa after submitting the form.</p>
+    <form class="card form-grid" method="post" action="/services/scouting">
+      <input name="name" placeholder="Full name" required />
+      <input name="email" type="email" placeholder="Email" required />
+      <input name="phone" placeholder="Phone (e.g. 2547XXXXXXXX)" required />
+      <input name="budget" type="number" placeholder="Budget in KSh" required />
+      <textarea name="preferences" rows="4" placeholder="Preferred make, model, year, color, location" required></textarea>
+      <button class="btn" type="submit">Continue to payment</button>
+    </form>
+  </div>
+</section>
+<%- include('partials/footer') %>

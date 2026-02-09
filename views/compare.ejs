@@ -1,0 +1,51 @@
+<%- include('partials/header', { title: 'Compare Cars', user }) %>
+<section class="section">
+  <div class="container">
+    <h1>Compare vehicles</h1>
+    <% if (!cars.length) { %>
+      <div class="card">No cars added to compare yet.</div>
+    <% } else { %>
+      <table>
+        <tr>
+          <td>Title</td>
+          <% cars.forEach((car) => { %>
+            <td><%= car.title %></td>
+          <% }) %>
+        </tr>
+        <tr>
+          <td>Price</td>
+          <% cars.forEach((car) => { %>
+            <td>KSh <%= car.price_ksh.toLocaleString('en-KE') %></td>
+          <% }) %>
+        </tr>
+        <tr>
+          <td>Year</td>
+          <% cars.forEach((car) => { %>
+            <td><%= car.year %></td>
+          <% }) %>
+        </tr>
+        <tr>
+          <td>Mileage</td>
+          <% cars.forEach((car) => { %>
+            <td><%= car.mileage_km.toLocaleString('en-KE') %> km</td>
+          <% }) %>
+        </tr>
+        <tr>
+          <td>Status</td>
+          <% cars.forEach((car) => { %>
+            <td><%= car.status %></td>
+          <% }) %>
+        </tr>
+      </table>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+        <% cars.forEach((car) => { %>
+          <form method="post" action="/compare/remove">
+            <input type="hidden" name="carId" value="<%= car.id %>" />
+            <button class="btn ghost" type="submit">Remove <%= car.make %></button>
+          </form>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+<%- include('partials/footer') %>

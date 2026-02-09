@@ -1,0 +1,60 @@
+<%- include('partials/header', { title: car.title, user }) %>
+<section class="section">
+  <div class="container grid">
+    <div class="card">
+      <div style="display:grid; gap:12px;">
+        <% if (photos.length) { %>
+          <% photos.forEach((photo) => { %>
+            <img src="<%= photo.url %>" alt="<%= car.title %>" loading="lazy" />
+          <% }) %>
+        <% } else { %>
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80" alt="<%= car.title %>" />
+        <% } %>
+      </div>
+    </div>
+    <div class="card">
+      <span class="badge"><%= car.status %></span>
+      <h1><%= car.title %></h1>
+      <h2>KSh <%= car.price_ksh.toLocaleString('en-KE') %></h2>
+      <p><%= car.description %></p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="https://wa.me/254727497935" class="btn" target="_blank" rel="noreferrer">WhatsApp</a>
+        <a href="tel:+254727497935" class="btn ghost">Call</a>
+      </div>
+      <form class="form-grid" action="/inquiries" method="post" style="margin-top:20px;">
+        <input type="hidden" name="carId" value="<%= car.id %>" />
+        <input name="name" placeholder="Your name" required />
+        <input name="email" type="email" placeholder="Email" required />
+        <input name="phone" placeholder="Phone" required />
+        <textarea name="message" rows="4" placeholder="Request viewing or make an offer" required></textarea>
+        <input type="hidden" name="type" value="car" />
+        <button class="btn" type="submit">Inquire / Book Viewing</button>
+      </form>
+      <% if (user) { %>
+        <form method="post" action="/comparisons" style="margin-top:12px;">
+          <input type="hidden" name="carId" value="<%= car.id %>" />
+          <button class="btn ghost" type="submit">Add to Compare</button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Specifications</h2>
+    <table>
+      <tr><td>Make</td><td><%= car.make %></td></tr>
+      <tr><td>Model</td><td><%= car.model %></td></tr>
+      <tr><td>Year</td><td><%= car.year %></td></tr>
+      <tr><td>Mileage</td><td><%= car.mileage_km.toLocaleString('en-KE') %> km</td></tr>
+      <tr><td>Transmission</td><td><%= car.transmission %></td></tr>
+      <tr><td>Fuel</td><td><%= car.fuel %></td></tr>
+      <tr><td>Body</td><td><%= car.body %></td></tr>
+      <tr><td>Color</td><td><%= car.color %></td></tr>
+      <tr><td>Location</td><td><%= car.location %></td></tr>
+      <tr><td>Condition</td><td><%= car.condition %></td></tr>
+    </table>
+  </div>
+</section>
+<%- include('partials/footer') %>

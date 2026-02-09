@@ -1,0 +1,16 @@
+<%- include('partials/header', { title: 'Scouting Payment', user }) %>
+<section class="section">
+  <div class="container">
+    <h1>Complete your scouting payment</h1>
+    <div class="card">
+      <p>Request: <strong><%= request.preferences %></strong></p>
+      <p>Budget: KSh <%= request.budget_ksh.toLocaleString('en-KE') %></p>
+      <p class="notice">Fee: KSh 2,000 (M-Pesa STK Push)</p>
+      <form class="form-grid" method="post" action="/services/scouting/<%= request.id %>/pay">
+        <input name="phone" placeholder="M-Pesa phone (2547XXXXXXXX)" required />
+        <button class="btn" type="submit">Pay via M-Pesa</button>
+      </form>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>
